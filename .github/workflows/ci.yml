@@ -12,6 +12,10 @@ jobs:
     name: Tests unitaires Python (Flask)
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: ./backend
+
     steps:
       - name: Récupérer le code du dépôt
         uses: actions/checkout@v4
@@ -24,16 +28,20 @@ jobs:
       - name: Installer les dépendances backend
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt
+          pip install -r requirements.txt
 
       - name: Lancer les tests unitaires
         run: |
-          python -m unittest backend/test_calcul.py
+          python -m unittest test_calcul.py
 
   # Job 2 : Vérification du build du frontend React
   frontend-build:
     name: Vérification Build React (Vite)
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./frontend
 
     steps:
       - name: Récupérer le code du dépôt
@@ -42,14 +50,10 @@ jobs:
       - name: Configurer Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "20"
 
       - name: Installer les dépendances frontend
-        run: |
-          cd frontend
-          npm install
+        run: npm install
 
       - name: Compiler le projet React
-        run: |
-          cd frontend
-          npm run build
+        run: npm run build
